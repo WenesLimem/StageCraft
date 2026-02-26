@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'dev/**'
+      - 'prod/**'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List tree
+        run: |
+          echo "Project structure:"
+          ls -R
+
+      - name: Dummy success
+        run: echo "CI pipeline is wired up."
